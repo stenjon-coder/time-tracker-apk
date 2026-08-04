@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location Time Tracker</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8">
+
+  <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md p-6">
+    <h1 class="text-2xl font-bold text-gray-800 mb-2 text-center">📍 Location Time Tracker</h1>
+    <p class="text-sm text-gray-500 text-center mb-6">Track how much time you spend at each location.</p>
+
+    <!-- Controls -->
+    <div class="flex justify-center space-x-4 mb-6">
+      <button id="startBtn" onclick="startTracking()" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-lg transition">
+        Start Tracking
+      </button>
+      <button id="stopBtn" onclick="stopTracking()" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-lg transition hidden">
+        Stop Tracking
+      </button>
+    </div>
+
+    <!-- Live Status Box -->
+    <div id="statusBox" class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 text-center">
+      <p class="text-gray-600">Status: <span id="statusText" class="font-bold text-blue-600">Idle</span></p>
+      <p id="currentCoords" class="text-xs text-gray-400 mt-1">Lat: -- | Long: --</p>
+      <p id="timer" class="text-3xl font-mono font-bold text-gray-800 mt-2">00:00:00</p>
+    </div>
+
+    <!-- Logs Table -->
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-lg font-bold text-gray-700">Location History</h2>
+      <button onclick="clearHistory()" class="text-xs text-red-500 hover:underline">Clear History</button>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b bg-gray-50 text-xs text-gray-500 uppercase">
+            <th class="p-3">Location (Lat, Long)</th>
+            <th class="p-3">Time Spent</th>
+            <th class="p-3">Date</th>
+          </tr>
+        </thead>
+        <tbody id="logTableBody" class="text-sm text-gray-600 divide-y">
+          <!-- Logs will appear here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- JavaScript File-er shongjog (Link) -->
+  <script src="script.js"></script>
+</body>
+</html>
